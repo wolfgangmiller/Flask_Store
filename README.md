@@ -1,13 +1,27 @@
-# GitHub Codespaces ♥️ Flask
+# Flask SQLAlchemy-lite
 
-Welcome to your shiny new Codespace running Flask! We've got everything fired up and running for you to explore Flask.
+This simple Flask demo uses SQLite3 and Flask-SQLAlchemy-lite for database management. Manual pagination is implemented as this feature is not supported in the lite version.
 
-You've got a blank canvas to work on from a git perspective as well. There's a single initial commit with the what you're seeing right now - where you go from here is up to you!
+ ## Setup
 
-Everything you do here is contained within this one codespace. There is no repository on GitHub yet. If and when you’re ready you can click "Publish Branch" and we’ll create your repository and push up your project. If you were just exploring then and have no further need for this code then you can simply delete your codespace and it's gone forever.
+ ### Create Virtual Environment
 
-To run this application:
-
+```bash
+ python3 -m venv venv
 ```
-flask --debug run
+
+ ### Install Dependence
+
+```bash
+ pip install -r requirements.txt 
+```
+
+### Create database
+
+```bash
+from app import create_app, db
+from app.models import Model, User, Holding
+app = create_app()
+with app.app_context():
+    Model.metadata.create_all(bind=db.engine)
 ```
