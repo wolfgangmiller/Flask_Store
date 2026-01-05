@@ -1,0 +1,7 @@
+{% for holding in holdings %}
+  <tr class="table_row">
+    <td class="table_cell">{{ holding.symbol }}</td>
+    <td class="table_cell">{{ holding.units }}</td>
+    <td class="table_cell">{{ holding.type }}</td>
+  </tr>
+{% endfor %}

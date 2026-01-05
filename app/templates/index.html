@@ -1,0 +1,47 @@
+{% extends 'base_main.html'%}
+
+{% block head_content %} 
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/tables.css') }}">
+{% endblock %}
+  
+{% block main_content %}
+  <h1>{{ page_title }}</h1>
+
+  <section class="section_table">
+    <table class="table_main">
+      <colgroup>
+        <col style="width: 33%;">
+        <col style="width: 33%;">
+        <col style="width: 34%;">
+      </colgroup>
+      <tr class="table_row-header">
+        <th class="table_cell">Symbol</th>
+        <th class="table_cell">Units</th>
+        <th class="table_cell">Type</th>
+      </tr>
+
+      <!-- Display table rows -->
+      {% include 'partials/_table_data.html' %}
+
+    </table>
+  </section>
+    
+    <div class="pagination">
+      {% if page > 1 %}
+      <a href="{{ url_for('pages.index', page=page-1) }}">Previous</a>
+      {% endif %}
+      
+      {% for p in range(1, total_pages + 1) %}
+      {% if p == page %}
+      <strong>{{ p }}</strong>
+      {% else %}
+      <a href="{{ url_for('pages.index', page=p) }}">{{ p }}</a>
+      {% endif %}
+      {% endfor %}
+      
+      {% if page < total_pages %}
+      <a href="{{ url_for('pages.index', page=page+1) }}">Next</a>
+      {% endif %}
+    </div>
+
+{% endblock %}
