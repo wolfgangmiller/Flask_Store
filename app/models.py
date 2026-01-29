@@ -13,18 +13,18 @@ Revisions:
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
-class Model(DeclarativeBase):
+class Base(DeclarativeBase):
     pass
 
 
-class User(Model):
+class User(Base):
     __tablename__ = "user"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str]
     password: Mapped[str]
 
-class Holding(Model):
+class Holding(Base):
     __tablename__ = "holding"
 
     id: Mapped[int] = mapped_column(primary_key=True)
