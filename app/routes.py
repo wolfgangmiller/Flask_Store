@@ -13,8 +13,10 @@ Revisions:
 
 from flask import Blueprint, render_template, request
 from sqlalchemy import select, func
+from sqlalchemy.orm import aliased
 from app.extensions import db
-from app.models import Holding
+from app.models import Department, Employee, EmpTitle, User
+
 
 pages = Blueprint('pages', __name__)
 
@@ -22,26 +24,40 @@ pages = Blueprint('pages', __name__)
 @pages.route('/index')
 def index():
     head_title = 'Home'
-    page_title = 'SQLAlchemy Lite with Pagination'
+    page_title = 'Employee Directory'
 
     # Pagination setup
     page = request.args.get('page', 1, type=int)
     per_page = 5
     offset = (page - 1) * per_page
-    total_holdings = db.session.scalar(select(func.count())
-                                       .select_from(Holding))
-    total_pages = (total_holdings + per_page - 1) // per_page
+    total_employees = db.session.scalar(select(func.count())
+                                       .select_from(Employee))
+    total_pages = (total_employees + per_page - 1) // per_page
 
-    holdings = db.session.scalars(
-        select(Holding)
-        .order_by(Holding.symbol)
-        .limit(per_page)
-        .offset(offset)
-    ).all() 
+    # Aliases for self-join
+    m = aliased(Employee)
+
+    # Query to get employees with their department and manager
+    stmt = (
+    select(
+        Employee.first_name,
+        Employee.last_name,
+        User.username,
+        EmpTitle.title_name,
+        m.last_name.label("Manager"),
+        Department.dept_name)
+    .join(Department, Employee.dept_id == Department.dept_id)
+    .join(EmpTitle, Employee.title_id == EmpTitle.title_id)
+    .join(User, Employee.user_id == User.user_id)
+    .outerjoin(m, Employee.reports_to_id == m.employee_id)
+    .order_by(Employee.last_name))
+
+    results = db.session.execute(stmt.offset(offset).limit(per_page))
+    employees = results.mappings().all()
 
     return render_template('index.html',
                            head_title=head_title,
                            page_title=page_title,
-                           holdings=holdings,
+                           employees=employees,
                            page=page,
                            total_pages=total_pages)

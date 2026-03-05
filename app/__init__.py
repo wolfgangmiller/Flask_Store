@@ -10,7 +10,7 @@ Description: Initialization file for Flask application
 from flask import Flask
 from .config import Config
 from .extensions import db
-from .models import Base, User, Holding
+from .models import Base, User
 from .routes import pages
 
 def create_app():

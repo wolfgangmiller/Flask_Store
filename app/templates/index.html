@@ -10,18 +10,33 @@
   <section class="section_table">
     <table class="table_main">
       <colgroup>
-        <col style="width: 33%;">
-        <col style="width: 33%;">
-        <col style="width: 34%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
       </colgroup>
       <tr class="table_row-header">
-        <th class="table_cell">Symbol</th>
-        <th class="table_cell">Units</th>
-        <th class="table_cell">Type</th>
+        <th class="table_cell">First Name</th>
+        <th class="table_cell">Last Name</th>
+        <th class="table_cell">Username</th>
+        <th class="table_cell">Position</th>
+        <th class="table_cell">Manager</th>
+        <th class="table_cell">Department</th>
       </tr>
 
       <!-- Display table rows -->
-      {% include 'partials/_table_data.html' %}
+      {% for emp in employees %}
+        <tr class="table_row">
+          <td class="table_cell">{{ emp.first_name }}</td>
+          <td class="table_cell">{{ emp.last_name }}</td>
+          <td class="table_cell">{{ emp.username }}</td>
+          <td class="table_cell">{{ emp.title_name }}</td>
+          <td class="table_cell">{{ emp.Manager }}</td>
+          <td class="table_cell">{{ emp.dept_name }}</td>
+        </tr>
+      {% endfor %}
 
     </table>
   </section>
@@ -43,5 +58,7 @@
       <a href="{{ url_for('pages.index', page=page+1) }}">Next</a>
       {% endif %}
     </div>
+
+  </section>
 
 {% endblock %}
